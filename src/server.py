@@ -792,7 +792,7 @@ def main():  # pragma: no cover
         print("Registered search tools: search_code")
 
     print()
-    mcp.run()
+    mcp.run(transport="stdio")
 
 
 if __name__ == "__main__":  # pragma: no cover

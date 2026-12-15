@@ -1,6 +1,6 @@
 [project]
 name = "nim-mcp-server"
-version = "0.1.0"
+version = "1.0.0"
 description = "MCP server for semantic code search using NVIDIA NIM embeddings and ChromaDB"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -30,6 +30,14 @@ dev = [
     "pytest-mock>=3.12.0",
     "pyright>=1.1.300",
     "ruff>=0.4.0",
+]
+
+[tool.uv]
+# Security floors for transitive dependencies; keep them out of the application's import surface.
+constraint-dependencies = [
+    "dnspython>=2.9.2",
+    "filelock>=4.3.0",
+    "opentelemetry-api>=1.45.2",
 ]
 
 [tool.pyright]

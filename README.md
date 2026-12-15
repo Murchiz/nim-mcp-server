@@ -56,6 +56,14 @@ Add the server to your MCP client settings (e.g., in Zed, Claude Desktop, or Cli
 
 > **Note**: `CHROMA_PERSIST_DIR` defaults to `./chroma_db` (relative to the working directory). When you use this MCP server in a project, the database will be created in that project's folder, keeping each project's indexed code separate. You can override this by adding `CHROMA_PERSIST_DIR` to the `env` section.
 
+## Deployment security
+
+Run this server as a local MCP subprocess over stdio. It uses ChromaDB's embedded
+`PersistentClient`; it does not start a ChromaDB HTTP service. Use a private,
+trusted local directory for `CHROMA_PERSIST_DIR`. The directory and collection
+names are not tenant authorization boundaries. Do not expose this deployment to
+untrusted clients or start a separate ChromaDB HTTP service against its data.
+
 ## Environment Variables
 
 | Variable | Default | Description |

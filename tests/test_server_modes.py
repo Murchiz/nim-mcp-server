@@ -37,11 +37,12 @@ async def _registered_tools() -> set[str]:
 async def test_search_mode_registers_only_search_code(monkeypatch, mocker):
     # Fresh FastMCP instance semantics: search_code is registered at import.
     monkeypatch.setenv("NIM_SERVER_MODE", "search")
-    mocker.patch.object(mcp, "run")
+    run = mocker.patch.object(mcp, "run")
 
     from server import main
 
     main()  # must not block; run() is patched out
+    run.assert_called_once_with(transport="stdio")
 
     tools = await _registered_tools()
     assert "search_code" in tools
